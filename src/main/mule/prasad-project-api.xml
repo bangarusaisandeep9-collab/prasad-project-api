@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="98c08b67-916a-409b-a838-b5b537ea153e" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="prasad-project-apiFlow" doc:id="a87be206-521f-444d-97c3-945a472871b6" >
+		<http:listener doc:name="Listener" doc:id="29c73e97-cc11-4eb0-be5f-7bdaa20758e1" config-ref="HTTP_Listener_config" path="/ss"/>
+		<logger level="INFO" doc:name="Logger" doc:id="ab4806ca-470e-40a0-909c-fa27224bbb76" message="--------start----"/>
+		<ee:transform doc:name="Transform Message" doc:id="9385e6ea-168f-4b27-a0f7-d14519d779e8" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "sai"
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="d88b2a88-a28c-4f95-8793-416aeb8186fb" message="----------------end----------"/>
+	</flow>
+</mule>
